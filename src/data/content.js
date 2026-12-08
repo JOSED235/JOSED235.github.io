@@ -11,6 +11,26 @@ export const links = {
 }
 
 const projectsMeta = {
+  arca: {
+    live: 'https://alerta-dengue-app.onrender.com',
+    address: 'alerta-dengue-panel.onrender.com',
+    shots: [
+      { src: 'img/ac-portada.webp', key: 'portada' },
+      { src: 'img/ac-panel.webp', key: 'panel' },
+      { src: 'img/ac-app.webp', key: 'app', address: 'alerta-dengue-app.onrender.com' },
+    ],
+    version: '26.12',
+    build: ['React', 'PWA', 'FastAPI', 'PostgreSQL', 'Python', 'scikit-learn', 'ONNX', 'MapLibre', 'deck.gl', 'Render', 'GitHub Actions'],
+  },
+  dataBridge: {
+    address: 'Visor · réplicas en Cali',
+    shots: [
+      { src: 'img/db-mapa.webp', key: 'mapa' },
+      { src: 'img/db-catalogo.webp', key: 'catalogo', address: 'Databricks · Unity Catalog' },
+    ],
+    version: '26.11',
+    build: ['Databricks', 'PySpark', 'Python', 'GeoPandas', 'H3', 'SQL', 'MapLibre', 'deck.gl', 'JavaScript'],
+  },
   caminoLegal: {
     live: 'https://caminolegal.space',
     address: 'caminolegal.space',
@@ -100,29 +120,6 @@ const projectsMeta = {
     version: '26.06',
     build: ['ESP32', 'C++', 'PlatformIO', 'MQTT', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'JWT', 'React', 'Tailwind', 'Recharts', 'Docker', 'Nginx'],
   },
-  agroiot: {
-    repo: 'https://github.com/JOSED235/ProyectoFinalSyC1',
-    version: '26.06',
-    build: ['Python', 'MQTT', 'Mosquitto', 'Node-RED', 'InfluxDB', 'scikit-learn', 'Pandas', 'Matplotlib', 'Jupyter', 'Docker'],
-    shots: [
-      { src: 'img/ag-influx.webp', key: 'influx', address: 'localhost:8086 · InfluxDB' },
-      { src: 'img/ag-ml.webp', key: 'ml', address: 'online_monitor.py · Matplotlib' },
-      { src: 'img/ag-nodered.webp', key: 'nodered', address: 'localhost:1880 · Node-RED' },
-      { src: 'img/ag-transform.webp', key: 'transform', address: 'localhost:1880 · Node-RED' },
-    ],
-  },
-  pacman: {
-    repo: 'https://github.com/JOSED235/Pacman-aj',
-    address: 'Pac-Man · Grafos — JavaFX',
-    version: '25.06',
-    build: ['Java', 'JavaFX', 'Maven', 'JUnit 5'],
-    shots: [
-      { src: 'img/pm-juego.webp', key: 'juego' },
-      { src: 'img/pm-susto.webp', key: 'susto' },
-      { src: 'img/pm-menu.webp', key: 'menu' },
-      { src: 'img/pm-gameover.webp', key: 'gameover' },
-    ],
-  },
   sgmms: {
     repo: 'https://github.com/JOSED235/SIMULADOR-SGMMS',
     address: 'SGMMS · Despacho — JavaFX',
@@ -152,18 +149,6 @@ const projectsMeta = {
     build: ['Laravel', 'PostgreSQL', 'Tauri', 'Rust', 'Svelte', 'React', 'Docker', 'Coolify', 'GitHub Actions'],
     shots: [{ src: 'img/zp-inicio.webp', key: 'inicio' }],
   },
-  beatPotato: {
-    repo: 'https://github.com/JOSED235/SIMONLEON-TEAM',
-    address: 'Beat Potato — Unity',
-    version: '26.10',
-    build: ['Unity', 'C#'],
-    shots: [
-      { src: 'img/bp-duelo.webp', key: 'duelo' },
-      { src: 'img/bp-racha.webp', key: 'racha' },
-      { src: 'img/bp-menu.webp', key: 'menu' },
-      { src: 'img/bp-titulo.webp', key: 'titulo' },
-    ],
-  },
 }
 
 // La versión de la página es la del parche más reciente.
@@ -179,8 +164,8 @@ export const patchDate = (version, months) => {
 }
 
 // Los que más le importan van como parche completo; el resto, en versión corta.
-export const majorPatches = ['caminoLegal', 'gymApp', 'red5g', 'redesRurales', 'ordenes', 'calipieles']
-export const hotfixPatches = ['zympos', 'archimedes', 'sgmms', 'agroiot', 'beatPotato', 'sitm', 'pacman']
+export const majorPatches = ['arca', 'gymApp', 'ordenes', 'caminoLegal', 'dataBridge', 'red5g']
+export const hotfixPatches = ['redesRurales', 'calipieles', 'zympos', 'archimedes', 'sitm', 'sgmms']
 
 // Las que más uso: van arriba, grandes y con sus proyectos a la vista (sin tener que tocar nada).
 export const coreStack = ['TypeScript', 'React', 'NestJS', 'Python', 'PostgreSQL', 'Docker', 'MQTT', 'ESP32', 'Java']
@@ -188,10 +173,10 @@ export const coreStack = ['TypeScript', 'React', 'NestJS', 'Python', 'PostgreSQL
 // El resto de la página de runas, por rama.
 // Dónde se usó cada una sale de las builds de los proyectos; lo demás, de skills.seen.
 export const stackTrees = [
-  { key: 'backend', items: ['FastAPI', 'TypeORM', 'SQLAlchemy', 'InfluxDB', 'SQL', 'Spring Boot'] },
+  { key: 'backend', items: ['FastAPI', 'TypeORM', 'SQLAlchemy', 'InfluxDB', 'SQL', 'Spring Boot', 'Django'] },
   { key: 'iot', items: ['C++', 'PlatformIO', 'Mosquitto', 'Node-RED', 'Open5GS', 'srsRAN', 'MikroTik', 'Raspberry Pi', 'Wireshark', 'GNS3', 'Cisco Packet Tracer'] },
-  { key: 'web', items: ['Vite', 'JavaScript', 'GSAP', 'PWA', 'Tailwind', 'Recharts', 'Leaflet'] },
-  { key: 'data', items: ['scikit-learn', 'Pandas', 'Matplotlib', 'Jupyter', 'Gemini'] },
+  { key: 'web', items: ['Vite', 'JavaScript', 'GSAP', 'PWA', 'Tailwind', 'Recharts', 'Leaflet', 'MapLibre'] },
+  { key: 'data', items: ['Databricks', 'PySpark', 'scikit-learn', 'ONNX', 'Pandas', 'Matplotlib', 'Jupyter', 'Gemini'] },
   { key: 'games', items: ['JavaFX', 'ZeroC Ice', 'Maven', 'JUnit 5', 'Unity', 'C#'] },
   { key: 'devops', items: ['Nginx', 'GitHub Actions', 'Git', 'Gradle', 'JWT', 'Vitest', 'Playwright'] },
 ]
@@ -201,7 +186,7 @@ export const stackTrees = [
 export const timeline = {
   start: 2021,
   end: 2029,
-  now: [2026, 11],
+  now: [2026, 12],
   items: [
     { key: 'utp', kind: 'course', from: [2021, 1], to: [2021, 12] },
     { key: 'icesi', kind: 'study', from: [2024, 1], to: [2029, 12], expected: true },
@@ -229,7 +214,7 @@ const es = {
   hero: {
     kicker: 'Notas del parche',
     role: 'Desarrollador full stack e IoT',
-    degrees: 'Ingeniería de Sistemas + Ingeniería Telemática · Universidad Icesi · 6.º semestre',
+    degrees: 'Ingeniería de Sistemas + Ingeniería Telemática · Universidad Icesi · 7.º semestre',
     available: 'Cali, Colombia · presencial o remoto',
     summary:
       'Construyo software de punta a punta, desde el firmware de un ESP32 y la telemetría MQTT hasta la API, la base de datos y la aplicación web, y monto redes que funcionan en hardware real, de una celda 5G a una red rural sin Internet. Abajo están mis proyectos como notas del parche: lo que construí, lo que falló y lo que aprendí.',
@@ -239,10 +224,10 @@ const es = {
     allPatches: 'Ver todos los proyectos',
     ctaCv: 'Descargar CV',
     stats: [
+      { value: '1.º', label: 'puesto en la Hackathon Loka × IEEE WIE Icesi (Arca)' },
+      { value: '2.º', label: 'puesto en la DataBridge Hack de IEEE Computer Society' },
       { value: '5G', label: 'celda propia con un teléfono real navegando' },
-      { value: '15/15', label: 'pruebas de red en hardware real' },
-      { value: '1180', label: 'pruebas en verde al cerrar la V1 de ZymPOS' },
-      { value: '43', label: 'pull requests con CI en mi SaaS para gimnasios' },
+      { value: '124', label: 'pull requests con CI en Farallo, mi SaaS para gimnasios' },
     ],
   },
   projects: {
@@ -264,6 +249,67 @@ const es = {
     more: 'Ver los detalles técnicos',
     moreMajor: 'Ver más detalles',
     video: 'Ver video',
+    arca: {
+      name: 'Arca · Alerta de dengue',
+      tagline: 'Primer puesto: alerta temprana de dengue para el ciudadano y la secretaría de salud',
+      meta: '1.er puesto · Hackathon Loka × IEEE WIE Icesi · Equipo de 6 · Dic 2026',
+      description:
+        'Hoy la alerta de dengue se enciende cuando el brote ya empezó. Arca tiene dos caras sobre la misma API: una app que orienta a la persona con fiebre aunque no tenga señal, y un panel que le dice a la secretaría de salud dónde actuar primero.',
+      role: 'Fui quien más aportó al repositorio (180 commits). Hice el visor nacional del panel con MapLibre y deck.gl, el mapa que separa los casos reales de la predicción, lo que ve cada entidad según su rol (en el mapa y en la API), la versión conectada del modelo de brotes y su paso a la API, y el asistente Zancu en el panel.',
+      stats: [
+        { value: '72 %', label: 'de los brotes avisados con 2 semanas o más (el canal endémico: 26 %)' },
+        { value: '545', label: 'pruebas de la API, el pipeline, la app y el panel' },
+        { value: '1.122', label: 'municipios en el mapa del panel' },
+      ],
+      highlights: [
+        'Un solo modelo en dos lugares: se exporta a ONNX y corre igual en la API y en el teléfono sin internet; una prueba compara las dos salidas.',
+        'App PWA que funciona sin conexión: guarda el paquete del municipio, las reglas y los modelos, y envía los reportes en cola al volver la señal, sin duplicarlos.',
+        'Panel por roles: cada gobernación o secretaría ve a detalle solo sus municipios, y la API oculta las señales fuera de ellos.',
+        'El mapa nunca mezcla lo real con lo estimado: una vista con los casos notificados y otra con la predicción, rotuladas.',
+        'Privacidad: reportes anónimos con la ubicación redondeada a ~1 km, y grupos de 1 a 4 registros que salen como «pocos datos».',
+      ],
+      why: ['Construir menos, pero lo que sirve: antes de escribir código pasamos horas entendiendo el problema, y cada funcionalidad tenía que responder a uno de los dos usuarios.'],
+      bugs: [
+        'El modelo que solo usa clima e historia (el de la app sin internet) no le gana al canal endémico. Lo usamos para comparar municipios y dar precauciones, no para declarar brotes.',
+        'No hay casos semanales públicos después de 2024: para usarlo en vivo, una secretaría tiene que compartir su conteo.',
+      ],
+      learned: [
+        'Mostrar los límites gana confianza: la presentación tenía una diapositiva de «Dónde puede fallar» con las cifras del modelo frente a las alternativas.',
+        'Coordinar a seis personas en 48 horas con ramas por funcionalidad, revisiones y la CI como juez antes de fusionar.',
+      ],
+      shots: { portada: 'Arca', panel: 'Panel', app: 'App' },
+      shotsNote: 'El panel muestra datos de demostración rotulados como «Simulado».',
+    },
+    dataBridge: {
+      name: 'Réplicas en Cali',
+      tagline: 'Segundo puesto: dónde inspeccionar primero después del sismo de Cali',
+      meta: '2.º puesto · DataBridge Hack · IEEE Computer Society Colombia · Equipo de 2 · Nov 2026',
+      description:
+        'A partir de un inventario de más de 5.000 predios con daño estimado desde imágenes satelitales, un índice que ordena qué edificios inspeccionar primero ante las réplicas, con los motivos de cada uno a la vista y un mapa del que una brigada descarga su lista de trabajo.',
+      role: 'Con Nicolás Zapata Obando. Yo llevé la mayor parte del código (35 de 48 commits): el pipeline en Databricks, los cruces espaciales, el índice y el visor.',
+      stats: [
+        { value: '45', label: 'tablas Delta documentadas (bronze, silver y gold)' },
+        { value: '108', label: 'controles de calidad antes de publicar una cifra' },
+        { value: '15', label: 'capas externas cruzadas con cada edificio' },
+      ],
+      highlights: [
+        'Pipeline bronze, silver y gold en Databricks con contratos por capa y controles de calidad.',
+        'Cada edificio cruzado con fragilidad y ocupación (GEM), respuesta del suelo, intensidad del sismo (ShakeMap del USGS), réplicas, servicios de salud y vías (OpenStreetMap).',
+        'Índice de prioridad con pesos explícitos y prueba de sensibilidad: cualquiera puede preguntar «¿por qué este va primero?».',
+        'Visor web con MapLibre y deck.gl: filtra por comuna y prioridad y descarga la lista para brigadas en Excel.',
+        'Espacio de Genie y dashboard para consultar los resultados en lenguaje natural.',
+      ],
+      why: ['Un índice explicable en vez de un modelo de caja negra: para mandar una brigada hay que poder decir por qué ese edificio va primero.'],
+      bugs: [
+        'Nuestras pruebas no encontraron relación entre el daño que ve el satélite y la época de construcción o el suelo. En vez de forzar una conclusión, lo reportamos así.',
+      ],
+      learned: [
+        'Un dato satelital sirve para priorizar, no para decir que un edificio es seguro: «sin dato» no es «sano» y va a verificación en terreno.',
+        'Un estudio de la Javeriana Cali explicaba lo que no veíamos: mucho daño fue interior, en edificios de 3 a 6 pisos anteriores al código de 1984. Ese grupo ya estaba arriba en nuestro índice.',
+      ],
+      shots: { mapa: 'Mapa', catalogo: 'Databricks' },
+      shotsNote: 'Visor con los datos oficiales del evento.',
+    },
     caminoLegal: {
       name: 'Camino Legal',
       tagline: 'Asistente legal para el campo colombiano',
@@ -354,15 +400,15 @@ const es = {
       shotsNote: 'Capturas y fotos del prototipo en el laboratorio de la universidad.',
     },
     gymApp: {
-      name: 'Gym App',
+      name: 'Farallo',
       tagline: 'SaaS para gimnasios: panel del dueño y app del socio',
-      meta: 'Producto propio · Individual · Nov 2026',
+      meta: 'Producto propio · Individual · Nov – Dic 2026',
       description:
-        'Software por suscripción para varios gimnasios a la vez. El dueño y la recepción manejan socios, planes, pagos, caja y reportes; el socio ve su plan, su rutina y sus medidas, y entra con un QR desde el celular.',
+        'Software por suscripción para varios gimnasios a la vez. El dueño y la recepción manejan socios, planes, pagos, caja y reportes; el socio ve su plan, su rutina y sus medidas, reserva clases y entra con un QR desde el celular.',
       stats: [
-        { value: '43', label: 'pull requests fusionados con la CI en verde' },
+        { value: '124', label: 'pull requests fusionados con la CI en verde' },
         { value: '15.000', label: 'socios en la prueba de carga (páginas de 20 a 160 ms)' },
-        { value: '21', label: 'decisiones de arquitectura documentadas' },
+        { value: '60', label: 'decisiones de arquitectura documentadas' },
       ],
       highlights: [
         'Varios gimnasios en la misma base, con Row Level Security en Postgres como segunda barrera: aunque una consulta olvide filtrar, la base no devuelve datos de otro gimnasio.',
@@ -385,13 +431,14 @@ const es = {
       shotsNote: 'Capturas con el gimnasio de prueba y datos inventados.',
     },
     ordenes: {
-      name: 'Órdenes de servicio',
+      name: 'Letoca',
       tagline: 'Software para empresas de mantenimiento técnico, de la llamada al informe firmado',
-      meta: 'Producto para empresas técnicas · Individual · Nov 2026',
+      meta: 'Producto para empresas técnicas · Individual · Nov – Dic 2026',
       description:
         'La oficina crea la orden desde la llamada y la asigna; el técnico ve su día en el celular, llena la lista de chequeo, toma fotos, recoge la firma del cliente y envía el informe en PDF por WhatsApp. Sirve para varias empresas y rubros en la misma instalación.',
       stats: [
-        { value: '144', label: 'pruebas: 51 unitarias, 72 de servidor y 21 de extremo a extremo' },
+        { value: '351', label: 'pruebas: 129 unitarias, 180 de servidor y 42 de extremo a extremo' },
+        { value: '43', label: 'decisiones de arquitectura documentadas' },
       ],
       highlights: [
         'Técnico en el celular: su día, el servicio anterior de cada equipo, lista de chequeo, mediciones, fotos, firma con el dedo e informe PDF (pdf-lib) para enviar por WhatsApp.',
@@ -456,49 +503,6 @@ const es = {
       ],
       shots: { analisis: 'Análisis', dashboard: 'Panel', paciente: 'Paciente', historial: 'Historial', captura: 'Captura' },
       shotsNote: 'Capturas con pacientes y señales de demostración.',
-    },
-    agroiot: {
-      name: 'AgroIoT + Machine Learning',
-      tagline: 'Monitoreo agroclimático en tiempo real',
-      meta: 'Sistemas y Comunicaciones I · Individual · Feb – Jun 2026',
-      description:
-        'Plataforma de telemetría y analítica predictiva para cultivos de café y palma de aceite: detecta anomalías climáticas antes de que se conviertan en pérdidas.',
-      highlights: [
-        'Telemetría simulada de 8 parcelas (temperatura, humedad, lluvia, pH) publicada por MQTT.',
-        'Gateway en Node-RED que valida rangos, calcula variables derivadas (déficit de presión de vapor), guarda en InfluxDB y genera alertas por umbrales agronómicos.',
-        'Modelo híbrido en línea: aprendizaje incremental (PassiveAggressive) más reentrenamiento periódico con HistGradientBoosting.',
-        'Detección de anomalías por Z-Score y comparativa offline con validación cruzada (MAE ≈ 2 °C en temperatura).',
-      ],
-      bugs: [
-        'Los datos vienen de un simulador de 8 parcelas, no de sensores instalados en un cultivo.',
-      ],
-      learned: [
-        'Mi primera vez con un gateway (Node-RED), con una base de datos de series de tiempo (InfluxDB) y con machine learning, y mi segunda con MQTT.',
-        'Armar un simulador que genera datos todo el tiempo y un modelo que va aprendiendo de lo que llega para hacer predicciones.',
-      ],
-      shots: { influx: 'InfluxDB', ml: 'ML en línea', nodered: 'Node-RED', transform: 'Transform Data' },
-      shotsNote: 'Capturas del sistema corriendo con el simulador de sensores.',
-    },
-    pacman: {
-      name: 'Pac-Man · Grafos',
-      tagline: 'Juego de escritorio donde el laberinto es un grafo',
-      meta: 'Matemáticas Discretas I · Equipo de 2 · May – Jun 2025',
-      description:
-        'Pac-Man completo en JavaFX: cada casilla es un vértice y los fantasmas recorren el grafo con algoritmos clásicos, sobre estructuras de datos implementadas desde cero.',
-      role: 'Estructuras de datos, grafos y algoritmos, IA de los fantasmas, interfaz JavaFX y pruebas.',
-      highlights: [
-        'Estructuras propias: lista enlazada, pila, cola, cola de prioridad, tabla hash y union-find.',
-        'Laberinto como grafo dirigido: puerta de la casa de un solo sentido y túneles como aristas.',
-        'Fantasma rojo con Dijkstra (sobre la cola de prioridad propia), rosado con BFS; cada fantasma en su propio hilo.',
-        'Biblioteca de BFS, DFS, Dijkstra, Floyd-Warshall, Kruskal y Prim con 17 pruebas JUnit.',
-      ],
-      bugs: [
-        'En la entrega de 2025 nos falló el manejo de colisiones. En 2026, con más experiencia, lo retomé para corregirlo y terminar el juego.',
-      ],
-      learned: [
-        'Cómo funcionan por dentro las estructuras de datos y los algoritmos de búsqueda en grafos, y mucho más JavaFX.',
-      ],
-      shots: { juego: 'Juego', susto: 'Pastilla de poder', menu: 'Menú', gameover: 'Game over' },
     },
     sgmms: {
       name: 'SGMMS · Despacho de emergencias',
@@ -573,29 +577,6 @@ const es = {
       ],
       shots: { inicio: 'Inicio' },
     },
-    beatPotato: {
-      name: 'Beat Potato',
-      tagline: 'Duelo rítmico 1v1 con una papa a punto de explotar',
-      meta: 'GameHub Game Jam · IEEE CIS Icesi · Equipo de 5 · 24 h · Oct 2026',
-      description:
-        'Juego de ritmo para dos jugadores en el mismo teclado: cada uno pulsa notas en cuatro carriles al compás de la música y mantener el ritmo empuja la papa hacia el lado del rival.',
-      role: 'Backend de partida: el bus de eventos que conecta ritmo, entrada, puntaje e interfaz en la versión entregada, más el ciclo de rondas, rachas, poderes y calor de la papa con sus pruebas (en la rama backend).',
-      highlights: [
-        'Bus de eventos estático (21 eventos) como contrato entre ritmo, gameplay y presentación: la entrada, el puntaje, los combos, las animaciones y el medidor de presión se comunican sin conocerse.',
-        'Reloj musical con AudioSettings.dspTime: la precisión (Perfect, Good, Bad, Miss) se mide contra el tiempo de la nota, no contra su posición en pantalla ni los FPS.',
-        'MatchManager con cuenta regresiva y rondas por eventos, sistema de rachas, poderes y calor de la papa, probados fuera del Editor con dobles de UnityEngine.',
-        'Trabajo en paralelo de 5 personas con ramas por funcionalidad y pull requests.',
-      ],
-      bugs: [
-        'Hice el backend y toda la lógica del sistema de combos, pero no alcanzamos a integrarlo en Unity antes de la entrega y el equipo decidió dejarlo fuera.',
-      ],
-      learned: [
-        'Fue mi primera vez haciendo un videojuego en Unity. Del lado del backend, el reto era ir preguntando cómo quería el equipo que funcionara el juego y qué poderes tenía cada personaje, y convertir eso en sistemas.',
-        'Dividirnos y ver cómo cada uno ponía su parte, desde la historia y los personajes hasta el código, y que todo encajara.',
-      ],
-      shots: { duelo: 'Duelo', racha: 'Racha', menu: 'Menú', titulo: 'Título' },
-      shotsNote: 'Fotogramas del video de la partida grabado por el equipo.',
-    },
   },
   experience: {
     eyebrow: 'Trabajo',
@@ -634,8 +615,8 @@ const es = {
         place: 'Cali · Presencial y remoto',
         did: [
           'Hago páginas web para negocios de Cali con Astro, Vite y GSAP: catálogo con pedido por WhatsApp, aviso de «abierto ahora», SEO local y ficha de Google. Calipieles está arriba, en Proyectos.',
-          'Desarrollo un SaaS para gimnasios (Next.js 16, React 19, PostgreSQL 17, Drizzle y Better Auth): panel del gimnasio y app del socio con QR de entrada que funciona sin conexión. Van 43 pull requests con CI, Row Level Security, verificación en dos pasos y una prueba de carga con 15.000 socios.',
-          'Construí un software de órdenes de servicio multiempresa para empresas de mantenimiento técnico: agenda del técnico en el celular, lista de chequeo, fotos, firma del cliente e informe PDF, con pruebas unitarias, de servidor y de extremo a extremo en GitHub Actions.',
+          'Desarrollo Farallo, un SaaS para gimnasios (Next.js 16, React 19, PostgreSQL 17, Drizzle y Better Auth): panel del gimnasio y app del socio con QR de entrada que funciona sin conexión. Van 124 pull requests con CI, Row Level Security, verificación en dos pasos y una prueba de carga con 15.000 socios.',
+          'Construí Letoca, un software de órdenes de servicio multiempresa para empresas de mantenimiento técnico: agenda del técnico en el celular, lista de chequeo, fotos, firma del cliente e informe PDF, con pruebas unitarias, de servidor y de extremo a extremo en GitHub Actions.',
         ],
         learned: [
           'Investigar el negocio antes de diseñar y anotar los supuestos para validarlos con el cliente, en vez de adivinar.',
@@ -706,6 +687,15 @@ const es = {
       Git: 'Todos los proyectos de esta página',
       'Spring Boot': 'Computación en Internet 2 e Infraestructura 2',
       'Cisco Packet Tracer': 'Introducción a la Ingeniería Telemática, Arquitecturas TIC e Infraestructura 1 y 2',
+      Django: 'CineConecta, en Sistemas Intensivos en Datos 2 (Django, PostgreSQL y MongoDB)',
+      Unity: 'Beat Potato, en la GameHub Game Jam de IEEE CIS Icesi (oct. 2026)',
+      'C#': 'Beat Potato, en la GameHub Game Jam de IEEE CIS Icesi (oct. 2026)',
+      'Node-RED': 'AgroIoT, en Sistemas y Comunicaciones I',
+      InfluxDB: 'AgroIoT, en Sistemas y Comunicaciones I',
+      Mosquitto: 'AgroIoT, en Sistemas y Comunicaciones I',
+      Pandas: 'La DataBridge Hack y AgroIoT',
+      Jupyter: 'La DataBridge Hack y AgroIoT',
+      Matplotlib: 'AgroIoT, en Sistemas y Comunicaciones I',
     },
   },
   team: {
@@ -753,7 +743,7 @@ const es = {
   about: {
     eyebrow: 'De 2021 a 2029',
     title: 'Formación y comunidad',
-    now: 'Aquí voy · 6.º semestre',
+    now: 'Aquí voy · 7.º semestre',
     expected: 'est.',
     kinds: { study: 'Carrera', community: 'Comunidad', course: 'Curso' },
     items: {
@@ -812,7 +802,7 @@ const en = {
   hero: {
     kicker: 'Patch notes',
     role: 'Full stack & IoT developer',
-    degrees: 'Systems Engineering + Telematics Engineering · Universidad Icesi · 6th semester',
+    degrees: 'Systems Engineering + Telematics Engineering · Universidad Icesi · 7th semester',
     available: 'Cali, Colombia · on-site or remote',
     summary:
       'I build software end to end, from ESP32 firmware and MQTT telemetry to the API, the database and the web app, and I set up networks that run on real hardware, from a 5G cell to an offline rural network. Below are my projects as patch notes: what I built, what broke and what I learned.',
@@ -822,10 +812,10 @@ const en = {
     allPatches: 'See all projects',
     ctaCv: 'Download CV',
     stats: [
+      { value: '1st', label: 'place at the Loka × IEEE WIE Icesi Hackathon (Arca)' },
+      { value: '2nd', label: 'place at the IEEE Computer Society DataBridge Hack' },
       { value: '5G', label: 'my own cell with a real phone browsing' },
-      { value: '15/15', label: 'network tests on real hardware' },
-      { value: '1180', label: 'tests passing when ZymPOS V1 shipped' },
-      { value: '43', label: 'pull requests through CI on my gym SaaS' },
+      { value: '124', label: 'pull requests through CI on Farallo, my gym SaaS' },
     ],
   },
   projects: {
@@ -847,6 +837,67 @@ const en = {
     more: 'See the technical details',
     moreMajor: 'See more details',
     video: 'Watch video',
+    arca: {
+      name: 'Arca · Dengue alert',
+      tagline: 'First place: early dengue warning for citizens and health departments',
+      meta: '1st place · Loka × IEEE WIE Icesi Hackathon · Team of 6 · Dec 2026',
+      description:
+        "Today Colombia's dengue alert goes off once the outbreak has already started. Arca has two faces on the same API: an app that guides a person with a fever even without signal, and a dashboard that tells the health department where to act first.",
+      role: 'I was the top contributor to the repository (180 commits). I built the national map viewer in the dashboard with MapLibre and deck.gl, the map that keeps reported cases apart from predictions, what each health authority sees based on its role (on the map and in the API), the connected version of the outbreak model and its move into the API, and the Zancu assistant in the dashboard.',
+      stats: [
+        { value: '72%', label: 'of outbreaks flagged 2+ weeks ahead (endemic channel: 26%)' },
+        { value: '545', label: 'tests across the API, pipeline, app and dashboard' },
+        { value: '1,122', label: 'municipalities on the dashboard map' },
+      ],
+      highlights: [
+        'One model, two places: exported to ONNX, it runs the same in the API and on the phone offline; a test compares both outputs.',
+        'Offline PWA: it stores the municipality bundle, rules and models, and queues reports to send when the signal returns, without duplicates.',
+        'Role-based dashboard: each state or city health department sees only its own municipalities in detail, and the API hides signals outside them.',
+        'The map never mixes real and estimated data: one labeled view for reported cases and another for the prediction.',
+        'Privacy: anonymous reports with location rounded to about 1 km, and groups of 1 to 4 records shown as "too few data".',
+      ],
+      why: ['Build less, but what matters: we spent hours understanding the problem before writing code, and every feature had to serve one of the two users.'],
+      bugs: [
+        'The model that only uses weather and history (the one in the offline app) does not beat the endemic channel. We use it to compare municipalities and give precautions, not to declare outbreaks.',
+        'There is no public weekly case data after 2024: to run it live, a health department has to share its counts.',
+      ],
+      learned: [
+        'Showing the limits builds trust: the pitch had a "Where it can fail" slide with the model numbers against the alternatives.',
+        'Coordinating six people in 48 hours with feature branches, reviews and CI as the judge before merging.',
+      ],
+      shots: { portada: 'Arca', panel: 'Dashboard', app: 'App' },
+      shotsNote: 'The dashboard shows demo data labeled "Simulado".',
+    },
+    dataBridge: {
+      name: 'Aftershocks in Cali',
+      tagline: 'Second place: which buildings to inspect first after the Cali earthquake',
+      meta: '2nd place · DataBridge Hack · IEEE Computer Society Colombia · Team of 2 · Nov 2026',
+      description:
+        'Starting from an inventory of 5,000+ buildings with damage estimated from satellite imagery, an index that ranks which buildings to inspect first ahead of aftershocks, showing the reasons for each, and a map where a field crew downloads its work list.',
+      role: 'With Nicolás Zapata Obando. I wrote most of the code (35 of 48 commits): the Databricks pipeline, the spatial joins, the index and the map viewer.',
+      stats: [
+        { value: '45', label: 'documented Delta tables (bronze, silver and gold)' },
+        { value: '108', label: 'data quality checks before publishing any number' },
+        { value: '15', label: 'external layers joined to each building' },
+      ],
+      highlights: [
+        'Bronze, silver and gold pipeline in Databricks with per-layer contracts and quality checks.',
+        'Each building joined with fragility and occupancy (GEM), soil response, shaking intensity (USGS ShakeMap), aftershocks, health services and roads (OpenStreetMap).',
+        'Priority index with explicit weights and a sensitivity test: anyone can ask "why does this one go first?".',
+        'Web viewer with MapLibre and deck.gl: filter by district and priority and download the crew list in Excel.',
+        'A Genie space and a dashboard to query the results in natural language.',
+      ],
+      why: ['An explainable index instead of a black-box model: to send a crew you have to be able to say why that building goes first.'],
+      bugs: [
+        'Our tests found no link between the damage seen from space and building age or soil. Instead of forcing a conclusion, we reported it that way.',
+      ],
+      learned: [
+        'Satellite data is for ranking, not for saying a building is safe: "no data" is not "undamaged" and goes to field verification.',
+        'A Javeriana Cali study explained what we could not see: much of the damage was interior, in 3 to 6 story buildings older than the 1984 code. That group was already near the top of our index.',
+      ],
+      shots: { mapa: 'Map', catalogo: 'Databricks' },
+      shotsNote: 'Viewer with the official event data.',
+    },
     caminoLegal: {
       name: 'Camino Legal',
       tagline: 'Legal assistant for rural Colombia',
@@ -937,15 +988,15 @@ const en = {
       shotsNote: 'Screenshots and photos of the prototype in the university lab.',
     },
     gymApp: {
-      name: 'Gym App',
+      name: 'Farallo',
       tagline: 'SaaS for gyms: an owner panel and a member app',
-      meta: 'Own product · Solo · Nov 2026',
+      meta: 'Own product · Solo · Nov – Dec 2026',
       description:
-        'Subscription software for many gyms at once. Owners and front desk staff manage members, plans, payments, the cash register and reports; members see their plan, routine and body measurements, and check in with a QR code on their phone.',
+        'Subscription software for many gyms at once. Owners and front desk staff manage members, plans, payments, the cash register and reports; members see their plan, routine and body measurements, book classes and check in with a QR code on their phone.',
       stats: [
-        { value: '43', label: 'pull requests merged with CI passing' },
+        { value: '124', label: 'pull requests merged with CI passing' },
         { value: '15,000', label: 'members in the load test (pages in 20 to 160 ms)' },
-        { value: '21', label: 'documented architecture decisions' },
+        { value: '60', label: 'documented architecture decisions' },
       ],
       highlights: [
         'Many gyms in one database, with Postgres Row Level Security as a second barrier: even if a query forgets to filter, the database won’t return another gym’s data.',
@@ -968,13 +1019,14 @@ const en = {
       shotsNote: 'Screenshots with the test gym and made-up data.',
     },
     ordenes: {
-      name: 'Field Service Orders',
+      name: 'Letoca',
       tagline: 'Software for maintenance companies, from the phone call to the signed report',
-      meta: 'Product for service companies · Solo · Nov 2026',
+      meta: 'Product for service companies · Solo · Nov – Dec 2026',
       description:
         'The office creates the order from the customer’s call and assigns it; the technician sees the day on their phone, fills in the checklist, takes photos, collects the customer’s signature and sends the PDF report over WhatsApp. One installation serves many companies and trades.',
       stats: [
-        { value: '144', label: 'tests: 51 unit, 72 server and 21 end-to-end' },
+        { value: '351', label: 'tests: 129 unit, 180 server and 42 end-to-end' },
+        { value: '43', label: 'documented architecture decisions' },
       ],
       highlights: [
         'Technician on mobile: the day’s visits, each unit’s previous service, checklist, measurements, photos, finger signature and a PDF report (pdf-lib) to send over WhatsApp.',
@@ -1039,49 +1091,6 @@ const en = {
       ],
       shots: { analisis: 'Analysis', dashboard: 'Dashboard', paciente: 'Patient', historial: 'History', captura: 'Capture' },
       shotsNote: 'Screenshots use demo patients and signals.',
-    },
-    agroiot: {
-      name: 'AgroIoT + Machine Learning',
-      tagline: 'Real-time agroclimatic monitoring',
-      meta: 'Systems & Communications I · Solo · Feb – Jun 2026',
-      description:
-        'Telemetry and predictive analytics platform for coffee and oil palm crops: spots climate anomalies before they turn into losses.',
-      highlights: [
-        'Simulated telemetry from 8 plots (temperature, humidity, rain, pH) published over MQTT.',
-        'Node-RED gateway that validates ranges, derives variables (vapor pressure deficit), writes to InfluxDB and raises alerts from agronomic thresholds.',
-        'Hybrid online model: incremental learning (PassiveAggressive) plus periodic HistGradientBoosting retraining.',
-        'Z-Score anomaly detection and a cross-validated offline benchmark (MAE ≈ 2 °C on temperature).',
-      ],
-      bugs: [
-        'The data comes from a simulator of 8 plots, not from sensors installed on a real crop.',
-      ],
-      learned: [
-        'My first time with a gateway (Node-RED), a time-series database (InfluxDB) and machine learning, and my second with MQTT.',
-        'Building a simulator that keeps generating data and a model that keeps learning from what arrives to make predictions.',
-      ],
-      shots: { influx: 'InfluxDB', ml: 'Online ML', nodered: 'Node-RED', transform: 'Transform Data' },
-      shotsNote: 'Screenshots of the system running with the sensor simulator.',
-    },
-    pacman: {
-      name: 'Pac-Man · Graphs',
-      tagline: 'Desktop game where the maze is a graph',
-      meta: 'Discrete Math I · Team of 2 · May – Jun 2025',
-      description:
-        'Full Pac-Man in JavaFX: every tile is a vertex and the ghosts traverse the graph with classic algorithms, built on data structures implemented from scratch.',
-      role: 'Data structures, graphs and algorithms, ghost AI, JavaFX interface and tests.',
-      highlights: [
-        'Custom structures: linked list, stack, queue, priority queue, hash table and union-find.',
-        'Maze as a directed graph: one-way ghost-house door and tunnels as edges.',
-        'Red ghost uses Dijkstra (on the custom priority queue), pink uses BFS; each ghost runs on its own thread.',
-        'Library of BFS, DFS, Dijkstra, Floyd-Warshall, Kruskal and Prim backed by 17 JUnit tests.',
-      ],
-      bugs: [
-        'In the 2025 submission our collision handling failed. In 2026, with more experience, I came back to fix it and finish the game.',
-      ],
-      learned: [
-        'How data structures and graph search algorithms work from the inside, and a lot more JavaFX.',
-      ],
-      shots: { juego: 'Gameplay', susto: 'Power pellet', menu: 'Menu', gameover: 'Game over' },
     },
     sgmms: {
       name: 'SGMMS · Emergency Dispatch',
@@ -1156,29 +1165,6 @@ const en = {
       ],
       shots: { inicio: 'Home' },
     },
-    beatPotato: {
-      name: 'Beat Potato',
-      tagline: '1v1 rhythm duel with a potato about to explode',
-      meta: 'GameHub Game Jam · IEEE CIS Icesi · Team of 5 · 24 h · Oct 2026',
-      description:
-        'Two-player rhythm game on a single keyboard: each player hits notes across four lanes to the beat, and keeping the rhythm pushes the potato toward the opponent’s side.',
-      role: 'Match backend: the event bus that connects rhythm, input, scoring and UI in the shipped build, plus the round cycle, streaks, power-ups and potato heat with their tests (on the backend branch).',
-      highlights: [
-        'Static event bus (21 events) as the contract between rhythm, gameplay and presentation: input, scoring, combos, animations and the pressure meter talk without knowing each other.',
-        'Music clock on AudioSettings.dspTime: accuracy (Perfect, Good, Bad, Miss) is judged against the note’s scheduled time, not its on-screen position or the frame rate.',
-        'Event-driven MatchManager with countdown and rounds, plus streak, power-up and potato-heat systems, tested outside the Editor with UnityEngine test doubles.',
-        'Five people working in parallel with feature branches and pull requests.',
-      ],
-      bugs: [
-        'I built the backend and all the logic for the combo system, but we couldn’t wire it into Unity before the deadline and the team decided to leave it out.',
-      ],
-      learned: [
-        'It was my first time making a video game in Unity. On the backend side, the challenge was asking the team how they wanted the game to work and what powers each character had, and turning that into systems.',
-        'Splitting the work and watching everyone bring their part, from the story and characters to the code, and seeing it all fit together.',
-      ],
-      shots: { duelo: 'Duel', racha: 'Streak', menu: 'Menu', titulo: 'Title' },
-      shotsNote: 'Frames from the gameplay video recorded by the team.',
-    },
   },
   experience: {
     eyebrow: 'Work',
@@ -1216,8 +1202,8 @@ const en = {
         place: 'Cali · On-site and remote',
         did: [
           'I build websites for businesses in Cali with Astro, Vite and GSAP: catalogs with WhatsApp ordering, an “open now” notice, local SEO and Google Business listings. Calipieles is up in Projects.',
-          'I’m developing a SaaS for gyms (Next.js 16, React 19, PostgreSQL 17, Drizzle and Better Auth): a gym admin panel and a member app with QR check-in that works offline. So far: 43 pull requests through CI, Row Level Security, two-factor authentication and a load test with 15,000 members.',
-          'I built a multi-tenant field service order system for maintenance companies: technician schedule on mobile, checklists, photos, customer signature and PDF reports, with unit, server and end-to-end tests on GitHub Actions.',
+          'I’m developing Farallo, a SaaS for gyms (Next.js 16, React 19, PostgreSQL 17, Drizzle and Better Auth): a gym admin panel and a member app with QR check-in that works offline. So far: 124 pull requests through CI, Row Level Security, two-factor authentication and a load test with 15,000 members.',
+          'I built Letoca, a multi-tenant field service order system for maintenance companies: technician schedule on mobile, checklists, photos, customer signature and PDF reports, with unit, server and end-to-end tests on GitHub Actions.',
         ],
         learned: [
           'Research the business before designing, and write down assumptions to validate with the client instead of guessing.',
@@ -1287,6 +1273,15 @@ const en = {
       Git: 'Every project on this page',
       'Spring Boot': 'Internet Computing 2 and Infrastructure 2 courses',
       'Cisco Packet Tracer': 'Intro to Telematics Engineering, ICT Architectures and Infrastructure 1 and 2 courses',
+      Django: 'CineConecta, in the Data-Intensive Systems 2 course (Django, PostgreSQL and MongoDB)',
+      Unity: 'Beat Potato, at the IEEE CIS Icesi GameHub Game Jam (Oct 2026)',
+      'C#': 'Beat Potato, at the IEEE CIS Icesi GameHub Game Jam (Oct 2026)',
+      'Node-RED': 'AgroIoT, in the Systems and Communications I course',
+      InfluxDB: 'AgroIoT, in the Systems and Communications I course',
+      Mosquitto: 'AgroIoT, in the Systems and Communications I course',
+      Pandas: 'The DataBridge Hack and AgroIoT',
+      Jupyter: 'The DataBridge Hack and AgroIoT',
+      Matplotlib: 'AgroIoT, in the Systems and Communications I course',
     },
   },
   team: {
@@ -1333,7 +1328,7 @@ const en = {
   about: {
     eyebrow: 'From 2021 to 2029',
     title: 'Education & community',
-    now: "I'm here · 6th semester",
+    now: "I'm here · 7th semester",
     expected: 'exp.',
     kinds: { study: 'Degree', community: 'Community', course: 'Course' },
     items: {

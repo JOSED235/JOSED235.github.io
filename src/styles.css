@@ -1007,7 +1007,8 @@ ol {
 .patch--caminoLegal { --gem: var(--accent); }
 .patch--archimedes { --gem: var(--highlight-text); }
 .patch--sgmms { --gem: var(--rose); }
-.patch--agroiot { --gem: var(--new); }
+.patch--arca { --gem: var(--new); }
+.patch--dataBridge { --gem: var(--learn); }
 .patch--calipieles { --gem: var(--learn); }
 .patch--red5g { --gem: var(--link); }
 .patch--redesRurales { --gem: var(--new); }

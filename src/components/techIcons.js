@@ -57,6 +57,14 @@ import {
   siDrizzle,
   siBetterauth,
   siKiwix,
+  siDatabricks,
+  siApachespark,
+  siOnnx,
+  siMaplibre,
+  siRender,
+  siGeopandas,
+  siH3,
+  siDjango,
 } from 'simple-icons'
 
 export const techIcons = {
@@ -116,4 +124,12 @@ export const techIcons = {
   Rust: siRust,
   Svelte: siSvelte,
   Coolify: siCoolify,
+  Databricks: siDatabricks,
+  PySpark: siApachespark,
+  ONNX: siOnnx,
+  MapLibre: siMaplibre,
+  Render: siRender,
+  GeoPandas: siGeopandas,
+  H3: siH3,
+  Django: siDjango,
 }
