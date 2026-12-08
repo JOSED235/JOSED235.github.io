@@ -120,18 +120,6 @@ const projectsMeta = {
     version: '26.06',
     build: ['ESP32', 'C++', 'PlatformIO', 'MQTT', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'JWT', 'React', 'Tailwind', 'Recharts', 'Docker', 'Nginx'],
   },
-  sgmms: {
-    repo: 'https://github.com/JOSED235/SIMULADOR-SGMMS',
-    address: 'SGMMS · Despacho — JavaFX',
-    version: '26.10',
-    build: ['Java', 'JavaFX', 'Maven', 'JUnit 5'],
-    shots: [
-      { src: 'img/sg-despacho.webp', key: 'despacho' },
-      { src: 'img/sg-conduccion.webp', key: 'conduccion' },
-      { src: 'img/sg-informe.webp', key: 'informe' },
-      { src: 'img/sg-menu.webp', key: 'menu' },
-    ],
-  },
   sitm: {
     repo: 'https://github.com/JOSED235/SITM-MIOLNJ',
     address: 'SITM-MIO · Java + ZeroC Ice',
@@ -140,6 +128,27 @@ const projectsMeta = {
     shots: [
       { src: 'img/sm-chart.webp', key: 'chart' },
       { src: 'img/sm-diagram.webp', key: 'diagram' },
+    ],
+  },
+  cineconecta: {
+    repo: 'https://github.com/JOSED235/ProyectoSID2Backyardigans',
+    address: 'localhost:8001 · CineConecta',
+    version: '26.11',
+    build: ['Django', 'Python', 'PostgreSQL', 'MongoDB', 'SQL', 'Docker'],
+    shots: [
+      { src: 'img/cn-ingresos.webp', key: 'ingresos' },
+      { src: 'img/cn-planes.webp', key: 'planes' },
+      { src: 'img/cn-catalogo.webp', key: 'catalogo' },
+    ],
+  },
+  forsaken: {
+    address: 'localhost:5173 · Forsaken Marketplace',
+    version: '26.11',
+    build: ['Java', 'Spring Boot', 'JWT', 'Maven', 'JUnit 5', 'React', 'Vite', 'JavaScript'],
+    shots: [
+      { src: 'img/fk-catalogo.webp', key: 'catalogo' },
+      { src: 'img/fk-detalle.webp', key: 'detalle' },
+      { src: 'img/fk-api.webp', key: 'api', address: 'localhost:8080 · Swagger' },
     ],
   },
   zympos: {
@@ -165,7 +174,7 @@ export const patchDate = (version, months) => {
 
 // Los que más le importan van como parche completo; el resto, en versión corta.
 export const majorPatches = ['arca', 'gymApp', 'ordenes', 'caminoLegal', 'dataBridge', 'red5g']
-export const hotfixPatches = ['redesRurales', 'calipieles', 'zympos', 'archimedes', 'sitm', 'sgmms']
+export const hotfixPatches = ['cineconecta', 'redesRurales', 'zympos', 'forsaken', 'calipieles', 'archimedes', 'sitm']
 
 // Las que más uso: van arriba, grandes y con sus proyectos a la vista (sin tener que tocar nada).
 export const coreStack = ['TypeScript', 'React', 'NestJS', 'Python', 'PostgreSQL', 'Docker', 'MQTT', 'ESP32', 'Java']
@@ -504,30 +513,6 @@ const es = {
       shots: { analisis: 'Análisis', dashboard: 'Panel', paciente: 'Paciente', historial: 'Historial', captura: 'Captura' },
       shotsNote: 'Capturas con pacientes y señales de demostración.',
     },
-    sgmms: {
-      name: 'SGMMS · Despacho de emergencias',
-      tagline: 'Simulador de despacho sobre un grafo vial dinámico',
-      meta: 'Algoritmos y Programación II · Equipo de 3 · 2025 · Reconstruido en 2026',
-      description:
-        'Simulador de un centro de despacho de emergencias: asignas patrullas, ambulancias y bomberos antes de que venza el plazo de cada incidente, en una ciudad donde el tráfico cambia el costo de cada calle en tiempo real.',
-      role: 'Reconstrucción completa: motor de simulación, grafo dinámico, rutas con A*, tráfico, estructuras de datos, interfaz JavaFX y pruebas.',
-      highlights: [
-        'A* con orígenes y destinos múltiples para vehículos a mitad de cuadra: expande entre 43 y 52 % menos nodos que Dijkstra con el mismo costo óptimo (medido en 2000 rutas).',
-        'Grafo vial dinámico: el peso de cada carril depende de la congestión del tráfico civil y los accidentes cierran calles en ambos sentidos.',
-        'Cola de triage por plazo en un árbol AVL propio; tabla hash, montículo y lista enlazada también implementados desde cero.',
-        'Motor determinista de paso fijo separado de JavaFX: el mismo código corre en el juego, en 52 pruebas JUnit y en un benchmark de estrategias de despacho.',
-        'Tráfico con seguimiento vehicular, replanificación con histéresis, conducción manual con GPS e informe de métricas (P90 y cumplimiento de plazos).',
-      ],
-      why: ['Motor determinista separado de JavaFX: el mismo código corre en el juego, en las 52 pruebas y en el benchmark, así las comparaciones entre estrategias se pueden repetir.'],
-      bugs: [
-        'La versión original en equipo quedó incompleta: los incidentes no se veían ni se podían resolver, y las estructuras no estaban conectadas al juego.',
-        'Tener en cuenta el tráfico mejoró la respuesta solo entre 1.6 y 2.1 %, y en Difícil la estrategia dinámica cumplió menos plazos que la estática.',
-      ],
-      learned: [
-        'Medí la causa antes de presumir: en una cuadrícula, cualquier desvío agrega una cuadra entera y cuesta más de lo que ahorra esquivar un trancón corto. Donde A* sí ganó fue en cómputo.',
-      ],
-      shots: { despacho: 'Despacho', conduccion: 'Conducción', informe: 'Informe', menu: 'Menú' },
-    },
     sitm: {
       name: 'SITM-MIO · Monitoreo distribuido',
       tagline: 'Monitoreo en tiempo real y velocidad promedio de las rutas del MIO de Cali',
@@ -557,6 +542,44 @@ const es = {
         { value: '666', label: 'resultados iguales en las 3 versiones' },
       ],
       shotsNote: 'Tiempos medidos con datos sintéticos del mismo formato del piloto.',
+    },
+    cineconecta: {
+      name: 'CineConecta',
+      tagline: 'Plataforma de streaming sobre PostgreSQL y MongoDB a la vez',
+      meta: 'Sistemas Intensivos en Datos 2 · Equipo de 4 · Nov 2026',
+      role: 'Quien más commits hizo (22 de 41): el modelo de datos, los scripts de PostgreSQL, la contratación de suscripciones y el informe de ingresos, la comparación de índices, el entorno Docker, las semillas y validadores de MongoDB y toda la interfaz.',
+      highlights: [
+        'Cada dato donde mejor encaja: cuentas, planes, suscripciones y pagos en PostgreSQL con integridad referencial; catálogo, mi lista y reproducciones en MongoDB con validadores $jsonSchema.',
+        'Con 120.009 pagos, un índice sobre la fecha de pago bajó el acceso a payments de 17,7 a 1,4 ms y el costo estimado del planificador de 7.090 a 3.702 (medido con EXPLAIN ANALYZE).',
+        'Todo arranca con docker compose up: PostgreSQL 18, MongoDB 8, Django, semillas idempotentes y una tarea que cierra las reproducciones inactivas cada 5 minutos.',
+      ],
+      bugs: [
+        'Lo que quedó lento después del índice fue el Seq Scan sobre subscriptions para traer el plan de cada pago; no dependía del índice medido y lo dejamos documentado.',
+      ],
+      learned: [
+        'Justificar con datos por qué cada cosa va en una base relacional o en una documental, y qué pasa cuando una de las dos falla a mitad de una operación.',
+      ],
+      shots: { ingresos: 'Ingresos', planes: 'Planes', catalogo: 'Catálogo' },
+      shotsNote: 'Capturas con los datos de prueba del proyecto.',
+    },
+    forsaken: {
+      name: 'Forsaken Marketplace',
+      tagline: 'Marketplace de segunda mano con API REST en Spring Boot y frontend en React',
+      meta: 'Computación en Internet 2 · Equipo de 4 · Oct – Nov 2026',
+      role: 'En el backend, los controladores REST CRUD de usuarios, roles, permisos, categorías y publicaciones, los DTO con MapStruct, el endurecimiento del filtro JWT y las pruebas de los servicios. En el frontend, la app en React desde cero: componentes, cliente de la API y la página de transacciones (subasta, compra directa e intercambio).',
+      highlights: [
+        'API REST con Spring Boot 3 y Spring Security: JWT sin estado, roles y permisos, y documentación en Swagger.',
+        'Frontend en React con Vite, ESLint estricto que detiene el build y una biblioteca propia de componentes (tabla, paginación, modal, alertas).',
+        'Pruebas con JUnit 5 y Mockito en la capa de servicios, con una meta de cobertura del 100 % en JaCoCo para todo el equipo.',
+      ],
+      bugs: [
+        'El registro asignaba un rol por defecto equivocado y algunos errores de la API devolvían 500 en vez de un mensaje claro. Lo corregí al endurecer el filtro JWT.',
+      ],
+      learned: [
+        'Trabajar del lado del contrato: definir los DTO y las respuestas antes de que el frontend los consuma, para que las dos partes avancen en paralelo.',
+      ],
+      shots: { catalogo: 'Catálogo', detalle: 'Publicación', api: 'API' },
+      shotsNote: 'Capturas del equipo con la aplicación corriendo en local.',
     },
     zympos: {
       name: 'ZymPOS',
@@ -685,7 +708,6 @@ const es = {
     seen: {
       SQL: 'Certificados SQL (Basic e Intermediate) de HackerRank',
       Git: 'Todos los proyectos de esta página',
-      'Spring Boot': 'Computación en Internet 2 e Infraestructura 2',
       'Cisco Packet Tracer': 'Introducción a la Ingeniería Telemática, Arquitecturas TIC e Infraestructura 1 y 2',
       Django: 'CineConecta, en Sistemas Intensivos en Datos 2 (Django, PostgreSQL y MongoDB)',
       Unity: 'Beat Potato, en la GameHub Game Jam de IEEE CIS Icesi (oct. 2026)',
@@ -1092,30 +1114,6 @@ const en = {
       shots: { analisis: 'Analysis', dashboard: 'Dashboard', paciente: 'Patient', historial: 'History', captura: 'Capture' },
       shotsNote: 'Screenshots use demo patients and signals.',
     },
-    sgmms: {
-      name: 'SGMMS · Emergency Dispatch',
-      tagline: 'Dispatch simulator on a dynamic road graph',
-      meta: 'Algorithms & Programming II · Team of 3 · 2025 · Rebuilt in 2026',
-      description:
-        'Emergency dispatch center simulator: assign police cars, ambulances and fire trucks before each incident deadline expires, in a city where traffic changes the cost of every street in real time.',
-      role: 'Full rebuild: simulation engine, dynamic graph, A* routing, traffic, data structures, JavaFX interface and tests.',
-      highlights: [
-        'Multi-source, multi-target A* for vehicles in the middle of a block: expands 43–52% fewer nodes than Dijkstra with the same optimal cost (measured over 2,000 routes).',
-        'Dynamic road graph: each lane weight depends on live civilian traffic congestion, and accidents close streets in both directions.',
-        'Deadline-ordered triage queue on a custom AVL tree; hash table, heap and linked list also built from scratch.',
-        'Deterministic fixed-step engine decoupled from JavaFX: the same code runs the game, 52 JUnit tests and a dispatch-strategy benchmark.',
-        'Car-following traffic, rerouting with hysteresis, manual driving with GPS and a metrics report (P90 and deadline compliance).',
-      ],
-      why: ['A deterministic engine kept apart from JavaFX: the same code runs in the game, the 52 tests and the benchmark, so strategy comparisons are repeatable.'],
-      bugs: [
-        'The original team version was left unfinished: incidents were not visible or solvable, and the data structures were not wired into the game.',
-        'Taking traffic into account improved response time by only 1.6–2.1%, and on Hard the dynamic strategy met fewer deadlines than the static one.',
-      ],
-      learned: [
-        'I measured the cause before bragging: on a grid, any detour adds a whole block and costs more than dodging a short jam saves. Where A* did win was compute.',
-      ],
-      shots: { despacho: 'Dispatch', conduccion: 'Driving', informe: 'Report', menu: 'Menu' },
-    },
     sitm: {
       name: 'SITM-MIO · Distributed monitoring',
       tagline: 'Real-time monitoring and average speed of Cali’s MIO bus routes',
@@ -1145,6 +1143,44 @@ const en = {
         { value: '666', label: 'matching results across 3 versions' },
       ],
       shotsNote: 'Times measured with synthetic data in the same format as the pilot.',
+    },
+    cineconecta: {
+      name: 'CineConecta',
+      tagline: 'Streaming platform on PostgreSQL and MongoDB at once',
+      meta: 'Data-Intensive Systems 2 · Team of 4 · Nov 2026',
+      role: 'Top committer (22 of 41): the data model, the PostgreSQL scripts, subscription purchases and the revenue report, the index comparison, the Docker setup, the MongoDB seeds and validators, and the whole UI.',
+      highlights: [
+        'Each piece of data where it fits best: accounts, plans, subscriptions and payments in PostgreSQL with referential integrity; catalog, watchlist and playback in MongoDB with $jsonSchema validators.',
+        'With 120,009 payments, an index on the payment date cut access to payments from 17.7 to 1.4 ms and the planner cost from 7,090 to 3,702 (measured with EXPLAIN ANALYZE).',
+        'Everything starts with docker compose up: PostgreSQL 18, MongoDB 8, Django, idempotent seeds and a job that closes idle playback sessions every 5 minutes.',
+      ],
+      bugs: [
+        'What stayed slow after the index was the Seq Scan on subscriptions to fetch each payment plan; it did not depend on the measured index, and we documented it.',
+      ],
+      learned: [
+        'Justifying with data why each thing goes in a relational or a document database, and what happens when one of them fails mid-operation.',
+      ],
+      shots: { ingresos: 'Revenue', planes: 'Plans', catalogo: 'Catalog' },
+      shotsNote: 'Screenshots with the project test data.',
+    },
+    forsaken: {
+      name: 'Forsaken Marketplace',
+      tagline: 'Second-hand marketplace with a Spring Boot REST API and a React frontend',
+      meta: 'Internet Computing 2 · Team of 4 · Oct – Nov 2026',
+      role: 'On the backend, the REST CRUD controllers for users, roles, permissions, categories and listings, DTOs with MapStruct, the JWT filter hardening and the service tests. On the frontend, the React app from scratch: components, API client and the transactions page (auction, direct purchase and trade offers).',
+      highlights: [
+        'REST API with Spring Boot 3 and Spring Security: stateless JWT, roles and permissions, and Swagger docs.',
+        'React frontend with Vite, strict ESLint that fails the build, and an in-house component library (table, pagination, modal, alerts).',
+        'JUnit 5 and Mockito tests on the service layer, with a team-wide 100% JaCoCo coverage target.',
+      ],
+      bugs: [
+        'Registration assigned the wrong default role and some API errors returned 500 instead of a clear message. I fixed both while hardening the JWT filter.',
+      ],
+      learned: [
+        'Working contract-first: defining DTOs and responses before the frontend consumes them, so both sides can move in parallel.',
+      ],
+      shots: { catalogo: 'Catalog', detalle: 'Listing', api: 'API' },
+      shotsNote: "Team screenshots with the app running locally.",
     },
     zympos: {
       name: 'ZymPOS',
@@ -1271,7 +1307,6 @@ const en = {
     seen: {
       SQL: 'HackerRank SQL certificates (Basic and Intermediate)',
       Git: 'Every project on this page',
-      'Spring Boot': 'Internet Computing 2 and Infrastructure 2 courses',
       'Cisco Packet Tracer': 'Intro to Telematics Engineering, ICT Architectures and Infrastructure 1 and 2 courses',
       Django: 'CineConecta, in the Data-Intensive Systems 2 course (Django, PostgreSQL and MongoDB)',
       Unity: 'Beat Potato, at the IEEE CIS Icesi GameHub Game Jam (Oct 2026)',
