@@ -500,28 +500,6 @@ ol {
   margin-top: 16px;
 }
 
-/* Disponibilidad: lo primero que filtra un reclutador, a la vista y no al final */
-.hero__availability {
-  max-width: 560px;
-  margin-top: 22px;
-  padding: 12px 16px;
-  border: 2px dashed var(--border-strong);
-  border-left: 4px solid var(--new);
-  border-radius: var(--radius);
-  font-size: 15.5px;
-  color: var(--text);
-}
-
-.hero__availability-label {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--new);
-}
-
 .hero__byline {
   display: flex;
   align-items: center;
@@ -1993,7 +1971,7 @@ ol {
 }
 
 /* ============ Formación: regla de semestres ============ */
-/* Un solo eje de 2021 a 2029. Cada fila arranca en su fecha real, así que la escalera sale sola. */
+/* Un solo eje de 2021 a 2027. Cada fila arranca en su fecha real, así que la escalera sale sola. */
 .ruler {
   position: relative;
   padding-top: 40px;
@@ -2022,7 +2000,7 @@ ol {
   margin: 0;
   padding: 8px 0 0;
   /* Una línea tenue por año, como las de una regla */
-  background-image: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px calc(100% / 9));
+  background-image: repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px calc(100% / 7));
 }
 
 .ruler__now {

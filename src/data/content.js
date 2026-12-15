@@ -200,11 +200,11 @@ export const stackTrees = [
 // `expected` pinta punteado lo que falta hasta la fecha estimada.
 export const timeline = {
   start: 2021,
-  end: 2029,
+  end: 2027,
   now: [2026, 12],
   items: [
     { key: 'utp', kind: 'course', from: [2021, 1], to: [2021, 12] },
-    { key: 'icesi', kind: 'study', from: [2024, 1], to: [2029, 12], expected: true },
+    { key: 'icesi', kind: 'study', from: [2024, 1] },
     {
       key: 'ieee',
       kind: 'community',
@@ -228,13 +228,11 @@ const es = {
   nav: { projects: 'Proyectos', experience: 'Experiencia', skills: 'Habilidades', certs: 'Certificados', about: 'Formación', team: 'Gustos', contact: 'Contacto' },
   hero: {
     kicker: 'Notas del parche',
-    role: 'Desarrollador full stack e IoT',
+    role: 'Desarrollador full stack junior',
     degrees: 'Ingeniería de Sistemas + Ingeniería Telemática · Universidad Icesi · 7.º semestre',
-    available: 'Cali, Colombia · presencial o remoto',
+    available: 'Cali, Colombia · presencial, híbrido o remoto',
     summary:
-      'Construyo software de punta a punta, desde el firmware de un ESP32 y la telemetría MQTT hasta la API, la base de datos y la aplicación web, y monto redes que funcionan en hardware real, de una celda 5G a una red rural sin Internet. Abajo están mis proyectos como notas del parche: lo que construí, lo que falló y lo que aprendí.',
-    availabilityLabel: 'Disponible para',
-    availability: 'Medio tiempo o por horas durante el semestre, y tiempo completo en vacaciones.',
+      'Construyo y despliego aplicaciones web completas con TypeScript, React, Next.js, NestJS y PostgreSQL, con pruebas automatizadas y CI. También llevo redes e IoT a hardware real, de una celda 5G a una red rural sin Internet, y armo pipelines de datos en Databricks. Busco mi primer cargo junior: full stack, backend, redes o datos. Abajo están mis proyectos como notas del parche: lo que construí, lo que falló y lo que aprendí.',
     highlights: 'Lo destacado',
     allPatches: 'Ver todos los proyectos',
     ctaCv: 'Descargar CV',
@@ -242,7 +240,7 @@ const es = {
       { value: '1.º', label: 'puesto en la Hackathon Loka × IEEE WIE Icesi (Arca)' },
       { value: '2.º', label: 'puesto en la DataBridge Hack de IEEE Computer Society' },
       { value: '5G', label: 'celda propia con un teléfono real navegando' },
-      { value: '124', label: 'pull requests con CI en Farallo, mi SaaS para gimnasios' },
+      { value: '15.000', label: 'socios en la prueba de carga de Farallo, con páginas en menos de 200 ms' },
     ],
   },
   projects: {
@@ -769,14 +767,14 @@ const es = {
     ],
   },
   about: {
-    eyebrow: 'De 2021 a 2029',
+    eyebrow: 'De 2021 a hoy',
     title: 'Formación y comunidad',
     now: 'Aquí voy · 7.º semestre',
     expected: 'est.',
     kinds: { study: 'Carrera', community: 'Comunidad', course: 'Curso' },
     items: {
       utp: { name: 'Fundamentos de Programación', org: 'Universidad Tecnológica de Pereira', date: '2021' },
-      icesi: { name: 'Ingeniería de Sistemas + Ingeniería Telemática', org: 'Universidad Icesi · las dos a la vez', date: '2024 – 2029 (est.)' },
+      icesi: { name: 'Ingeniería de Sistemas + Ingeniería Telemática', org: 'Universidad Icesi · las dos a la vez', date: '2024 – hoy · 7.º semestre' },
       ieee: { name: 'IEEE · Rama estudiantil Icesi', date: 'Desde 2024' },
       comsoc: { name: 'IEEE ComSoc Icesi', date: 'Desde 2025' },
       astro: { name: 'Semillero de Astrobiología Icesi', date: 'Desde 2025' },
@@ -803,7 +801,7 @@ const es = {
   contact: {
     eyebrow: 'Contacto',
     title: 'Eso es todo por este parche',
-    text: 'Busco trabajo en proyectos full stack, backend o de sistemas conectados. Estoy en Cali y puedo trabajar presencial o remoto: medio tiempo o por horas durante el semestre, y tiempo completo en vacaciones. Escríbeme y te respondo pronto.',
+    text: 'Busco mi primer cargo junior en full stack, backend, redes o datos. Estoy en Cali y puedo trabajar presencial, híbrido o remoto. Escríbeme y te respondo pronto.',
     rows: { email: 'Correo', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', web: 'Páginas web', cv: 'CV (1 página)' },
     web: 'Para negocios, desde $600.000: mira la demo para gimnasios',
     cvRoles: { fullstack: 'Full stack', redes: 'Redes, telecom e IoT', datos: 'Datos' },
@@ -829,13 +827,11 @@ const en = {
   nav: { projects: 'Projects', experience: 'Experience', skills: 'Skills', certs: 'Certificates', about: 'Education', team: 'Interests', contact: 'Contact' },
   hero: {
     kicker: 'Patch notes',
-    role: 'Full stack & IoT developer',
+    role: 'Junior full stack developer',
     degrees: 'Systems Engineering + Telematics Engineering · Universidad Icesi · 7th semester',
-    available: 'Cali, Colombia · on-site or remote',
+    available: 'Cali, Colombia · on-site, hybrid or remote',
     summary:
-      'I build software end to end, from ESP32 firmware and MQTT telemetry to the API, the database and the web app, and I set up networks that run on real hardware, from a 5G cell to an offline rural network. Below are my projects as patch notes: what I built, what broke and what I learned.',
-    availabilityLabel: 'Available for',
-    availability: 'Part-time or hourly work during the semester, and full-time during school breaks.',
+      'I build and deploy complete web applications with TypeScript, React, Next.js, NestJS and PostgreSQL, with automated tests and CI. I also take networks and IoT onto real hardware, from a 5G cell to an offline rural network, and build data pipelines on Databricks. I am looking for my first junior role: full stack, backend, networking or data. Below are my projects as patch notes: what I built, what broke and what I learned.',
     highlights: 'Highlights',
     allPatches: 'See all projects',
     ctaCv: 'Download CV',
@@ -843,7 +839,7 @@ const en = {
       { value: '1st', label: 'place at the Loka × IEEE WIE Icesi Hackathon (Arca)' },
       { value: '2nd', label: 'place at the IEEE Computer Society DataBridge Hack' },
       { value: '5G', label: 'my own cell with a real phone browsing' },
-      { value: '124', label: 'pull requests through CI on Farallo, my gym SaaS' },
+      { value: '15,000', label: 'members in the Farallo load test, with pages under 200 ms' },
     ],
   },
   projects: {
@@ -1367,14 +1363,14 @@ const en = {
     ],
   },
   about: {
-    eyebrow: 'From 2021 to 2029',
+    eyebrow: 'From 2021 to today',
     title: 'Education & community',
     now: "I'm here · 7th semester",
     expected: 'exp.',
     kinds: { study: 'Degree', community: 'Community', course: 'Course' },
     items: {
       utp: { name: 'Programming Fundamentals', org: 'Universidad Tecnológica de Pereira', date: '2021' },
-      icesi: { name: 'Systems Engineering + Telematics Engineering', org: 'Universidad Icesi · both at once', date: '2024 – 2029 (exp.)' },
+      icesi: { name: 'Systems Engineering + Telematics Engineering', org: 'Universidad Icesi · both at once', date: '2024 – present · 7th semester' },
       ieee: { name: 'IEEE · Icesi Student Branch', date: 'Since 2024' },
       comsoc: { name: 'IEEE ComSoc Icesi', date: 'Since 2025' },
       astro: { name: 'Icesi Astrobiology Research Group', date: 'Since 2025' },
@@ -1400,7 +1396,7 @@ const en = {
   contact: {
     eyebrow: 'Contact',
     title: "That's all for this patch",
-    text: "I'm looking for work on full stack, backend or connected-systems projects. I'm based in Cali and can work on-site or remote: part-time or hourly during the semester, and full-time during school breaks. Drop me a line and I'll get back to you soon.",
+    text: "I'm looking for my first junior role in full stack, backend, networking or data. I'm based in Cali and can work on-site, hybrid or remote. Drop me a line and I'll get back to you soon.",
     rows: { email: 'Email', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', web: 'Websites', cv: 'CV (1 page)' },
     web: 'For small businesses: see the gym demo',
     cvRoles: { fullstack: 'Full stack', redes: 'Networking, telecom & IoT', datos: 'Data' },
