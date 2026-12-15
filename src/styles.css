@@ -993,6 +993,7 @@ ol {
 .patch--redesRurales { --gem: var(--new); }
 .patch--gymApp { --gem: var(--rose); }
 .patch--ordenes { --gem: var(--highlight-text); }
+.patch--sanacta { --gem: var(--learn); }
 
 .featured {
   border-top: 3px solid var(--gem, var(--accent));

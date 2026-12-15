@@ -76,6 +76,18 @@ const projectsMeta = {
     version: '26.11',
     build: ['MikroTik', 'Raspberry Pi', 'Ubuntu', 'Nginx', 'Squid', 'dnsmasq', 'Kiwix', 'GNS3', 'Starlink', 'LaTeX'],
   },
+  sanacta: {
+    address: 'localhost:3000 · agenda',
+    shots: [
+      { src: 'img/sa-agenda.webp', key: 'agenda' },
+      { src: 'img/sa-odontograma.webp', key: 'odontograma', address: 'localhost:3000 · atención' },
+      { src: 'img/sa-plan.webp', key: 'plan', address: 'localhost:3000 · plan de tratamiento' },
+      { src: 'img/sa-semana.webp', key: 'semana', address: 'localhost:3000 · agenda de la semana' },
+    ],
+    mobile: 'img/sa-movil.webp',
+    version: '26.12',
+    build: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Drizzle', 'Better Auth', 'pdfkit', 'Docker', 'Playwright', 'Vitest'],
+  },
   gymApp: {
     address: 'localhost:3000 · panel del gimnasio',
     shots: [
@@ -179,7 +191,7 @@ export const patchDate = (version, months) => {
 }
 
 // Los que más le importan van como parche completo; el resto, en versión corta.
-export const majorPatches = ['arca', 'gymApp', 'ordenes', 'caminoLegal', 'dataBridge', 'red5g']
+export const majorPatches = ['arca', 'sanacta', 'gymApp', 'ordenes', 'caminoLegal', 'dataBridge', 'red5g']
 export const hotfixPatches = ['cineconecta', 'redesRurales', 'zympos', 'forsaken', 'calipieles', 'archimedes', 'sitm']
 
 // Las que más uso: van arriba, grandes y con sus proyectos a la vista (sin tener que tocar nada).
@@ -412,6 +424,37 @@ const es = {
       shots: { portal: 'Portal', montaje: 'Montaje', offline: 'Sin señal', gns3: 'GNS3' },
       shotsNote: 'Capturas y fotos del prototipo en el laboratorio de la universidad.',
     },
+    sanacta: {
+      name: 'Sanacta',
+      tagline: 'Historias clínicas para consultorios en Colombia, de la agenda a la nota firmada',
+      meta: 'Producto propio · Individual · Dic 2026',
+      description:
+        'Software por suscripción para profesionales de la salud: agenda, pacientes, historia clínica con plantillas, odontograma, planes de tratamiento que firma el paciente, documentos con QR verificable, caja y adjuntos. Empieza por odontología sin dejar de servir a otras profesiones.',
+      stats: [
+        { value: '12 de 13', label: 'entregas de la primera versión terminadas; la que falta espera a un consultorio piloto' },
+        { value: '300+', label: 'pruebas unitarias, de servidor y de punta a punta' },
+        { value: '23', label: 'decisiones de arquitectura documentadas' },
+      ],
+      highlights: [
+        'Notas que no se pueden alterar: las tablas clínicas son de solo inserción, la app no tiene permiso de UPDATE ni DELETE sobre ellas y cada versión guarda su hash SHA-256 encadenado a la anterior. Corregir crea una versión nueva con su motivo.',
+        'Varios consultorios en la misma base con Row Level Security por organización y por disciplina: el asistente no ve las notas clínicas y soporte solo entra con una autorización temporal y sin datos clínicos.',
+        'Segundo factor obligatorio para los roles clínicos, y el código otra vez antes de lo delicado: invitar, cambiar roles o exportar todo.',
+        'Catálogos oficiales de SISPRO cargados y buscables: CIE-10, CUPS, los 166.496 medicamentos del CUM y los municipios de DIVIPOLA.',
+        'Odontograma por fecha, planes por fases con presupuesto firmado en pantalla, fórmulas y certificados en PDF con QR, caja con cierre y exportación completa en ZIP con FHIR.',
+      ],
+      why: ['Solo inserción en vez de editar: la norma pide que una nota firmada no se altere, y así un error de código tampoco puede reescribir la historia, porque la base de datos lo rechaza.'],
+      bugs: [
+        'Una prueba de la agenda fallaba solo de noche: buscaba dos horas libres hoy con un horario que cerraba a las 23:30. La pasé a un servicio de 5 minutos con horario hasta las 23:55.',
+        'Una auditoría encontró que cobrar la misma cita dos veces a la vez podía dejar cargos dobles. Ahora cobrar bloquea la fila de la cita, con su prueba.',
+        'El envío de datos al Ministerio de Salud está construido y validado contra la guía pública, pero el envío real espera credenciales que solo puede pedir un consultorio habilitado.',
+      ],
+      learned: [
+        'Estudiar la norma antes de programar: el marco legal, 81 historias de usuario y el modelo de datos quedaron escritos antes de la primera línea de código.',
+        'Probar que las copias de seguridad sirven, no solo hacerlas: una prueba restaura la base a un punto en el tiempo y compara cada tabla, la RLS y los permisos.',
+      ],
+      shots: { agenda: 'Agenda', odontograma: 'Odontograma', plan: 'Plan', semana: 'Semana' },
+      shotsNote: 'Capturas en local con un consultorio y pacientes inventados.',
+    },
     gymApp: {
       name: 'Farallo',
       tagline: 'SaaS para gimnasios: panel del dueño y app del socio',
@@ -641,7 +684,8 @@ const es = {
         date: 'Oct 2026 – hoy',
         place: 'Cali · Presencial y remoto',
         did: [
-          'Hago páginas web para negocios de Cali con Astro, Vite y GSAP: catálogo con pedido por WhatsApp, aviso de «abierto ahora», SEO local y ficha de Google. Calipieles está arriba, en Proyectos.',
+          'Hago páginas web para negocios de Cali con Astro, Vite y GSAP: catálogo con pedido por WhatsApp, aviso de «abierto ahora», SEO local y ficha de Google. Calipieles está arriba, en Proyectos. También hice el sitio nuevo de una empresa de aire acondicionado de Cali (Astro, SEO local), por publicar.',
+          'Desarrollo Sanacta, software de historias clínicas para consultorios (Next.js 16, PostgreSQL 17, Drizzle y Better Auth): notas firmadas que no se pueden alterar, odontograma, documentos con QR y caja. Está arriba, en Proyectos.',
           'Desarrollo Farallo, un SaaS para gimnasios (Next.js 16, React 19, PostgreSQL 17, Drizzle y Better Auth): panel del gimnasio y app del socio con QR de entrada que funciona sin conexión. Van 124 pull requests con CI, Row Level Security, verificación en dos pasos y una prueba de carga con 15.000 socios.',
           'Construí Letoca, un software de órdenes de servicio multiempresa para empresas de mantenimiento técnico: agenda del técnico en el celular, lista de chequeo, fotos, firma del cliente e informe PDF, con pruebas unitarias, de servidor y de extremo a extremo en GitHub Actions.',
         ],
@@ -1011,6 +1055,37 @@ const en = {
       shots: { portal: 'Portal', montaje: 'Setup', offline: 'No signal', gns3: 'GNS3' },
       shotsNote: 'Screenshots and photos of the prototype in the university lab.',
     },
+    sanacta: {
+      name: 'Sanacta',
+      tagline: 'Health records for clinics in Colombia, from the schedule to the signed note',
+      meta: 'Own product · Solo · Dec 2026',
+      description:
+        'Subscription software for healthcare professionals: scheduling, patients, clinical records with templates, a dental chart, treatment plans the patient signs, documents with a verifiable QR code, billing and attachments. It starts with dentistry while still serving other professions.',
+      stats: [
+        { value: '12 of 13', label: 'first-release milestones done; the last one waits for a pilot clinic' },
+        { value: '300+', label: 'unit, server and end-to-end tests' },
+        { value: '23', label: 'architecture decisions documented' },
+      ],
+      highlights: [
+        'Notes that cannot be altered: clinical tables are insert-only, the app has no UPDATE or DELETE permission on them, and each version stores its SHA-256 hash chained to the previous one. A correction creates a new version with its reason.',
+        'Many clinics in one database with Row Level Security by organization and by discipline: assistants cannot read clinical notes, and support only gets in with temporary authorization and no clinical data.',
+        'Two-factor authentication required for clinical roles, and the code again before sensitive actions: inviting, changing roles or exporting everything.',
+        'Official SISPRO catalogs loaded and searchable: ICD-10, CUPS, all 166,496 drugs in the CUM and the DIVIPOLA municipalities.',
+        'Dental chart by date, phased plans with a budget signed on screen, prescriptions and certificates as PDFs with a QR code, cash register with closing, and a full ZIP export with FHIR.',
+      ],
+      why: ['Insert-only instead of editing: the law requires that a signed note is never altered, and this way a code bug cannot rewrite the record either, because the database rejects it.'],
+      bugs: [
+        'A scheduling test failed only at night: it looked for two free slots today with hours that ended at 23:30. I switched it to a 5-minute service with hours until 23:55.',
+        'An audit found that charging the same appointment twice at once could leave double charges. Charging now locks the appointment row, with a test.',
+        'Reporting to the Ministry of Health is built and validated against the public guide, but real submission waits for credentials that only a licensed clinic can request.',
+      ],
+      learned: [
+        'Study the regulations before coding: the legal framework, 81 user stories and the data model were written before the first line of code.',
+        'Prove backups work, not just make them: a test restores the database to a point in time and compares every table, the RLS and the permissions.',
+      ],
+      shots: { agenda: 'Schedule', odontograma: 'Dental chart', plan: 'Plan', semana: 'Week' },
+      shotsNote: 'Local screenshots with a made-up clinic and patients.',
+    },
     gymApp: {
       name: 'Farallo',
       tagline: 'SaaS for gyms: an owner panel and a member app',
@@ -1239,7 +1314,8 @@ const en = {
         date: 'Oct 2026 – now',
         place: 'Cali · On-site and remote',
         did: [
-          'I build websites for businesses in Cali with Astro, Vite and GSAP: catalogs with WhatsApp ordering, an “open now” notice, local SEO and Google Business listings. Calipieles is up in Projects.',
+          'I build websites for businesses in Cali with Astro, Vite and GSAP: catalogs with WhatsApp ordering, an “open now” notice, local SEO and Google Business listings. Calipieles is up in Projects. I also built the new website of an air-conditioning company in Cali (Astro, local SEO), not yet published.',
+          'I’m developing Sanacta, health records software for clinics (Next.js 16, PostgreSQL 17, Drizzle and Better Auth): signed notes that cannot be altered, a dental chart, documents with QR codes and billing. It is up in Projects.',
           'I’m developing Farallo, a SaaS for gyms (Next.js 16, React 19, PostgreSQL 17, Drizzle and Better Auth): a gym admin panel and a member app with QR check-in that works offline. So far: 124 pull requests through CI, Row Level Security, two-factor authentication and a load test with 15,000 members.',
           'I built Letoca, a multi-tenant field service order system for maintenance companies: technician schedule on mobile, checklists, photos, customer signature and PDF reports, with unit, server and end-to-end tests on GitHub Actions.',
         ],
