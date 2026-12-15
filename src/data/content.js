@@ -8,6 +8,12 @@ export const links = {
   webDemo: 'https://josed235.github.io/gimnasio-demo/',
   linkedin: 'https://www.linkedin.com/in/jose-david-rodriguez-pinilla-b0752526b',
   cv: { es: 'cv/CV_JoseDavidRodriguez_ES.pdf', en: 'cv/CV_JoseDavidRodriguez_EN.pdf' },
+  // Una hoja por tipo de cargo; la de full stack es links.cv (la que baja el botón de la portada).
+  cvRoles: {
+    fullstack: { es: 'cv/CV_JoseDavidRodriguez_ES.pdf', en: 'cv/CV_JoseDavidRodriguez_EN.pdf' },
+    redes: { es: 'cv/CV_JoseDavidRodriguez_Redes-Telecom-IoT_ES.pdf', en: 'cv/CV_JoseDavidRodriguez_Networking-Telecom-IoT_EN.pdf' },
+    datos: { es: 'cv/CV_JoseDavidRodriguez_Datos_ES.pdf', en: 'cv/CV_JoseDavidRodriguez_Data_EN.pdf' },
+  },
 }
 
 const projectsMeta = {
@@ -798,9 +804,9 @@ const es = {
     eyebrow: 'Contacto',
     title: 'Eso es todo por este parche',
     text: 'Busco trabajo en proyectos full stack, backend o de sistemas conectados. Estoy en Cali y puedo trabajar presencial o remoto: medio tiempo o por horas durante el semestre, y tiempo completo en vacaciones. Escríbeme y te respondo pronto.',
-    rows: { email: 'Correo', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', web: 'Páginas web', cv: 'CV' },
+    rows: { email: 'Correo', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', web: 'Páginas web', cv: 'CV (1 página)' },
     web: 'Para negocios, desde $600.000: mira la demo para gimnasios',
-    cvLangs: { es: 'Español', en: 'Inglés' },
+    cvRoles: { fullstack: 'Full stack', redes: 'Redes, telecom e IoT', datos: 'Datos' },
     copy: 'Copiar correo',
     copied: '¡Copiado!',
   },
@@ -1395,9 +1401,9 @@ const en = {
     eyebrow: 'Contact',
     title: "That's all for this patch",
     text: "I'm looking for work on full stack, backend or connected-systems projects. I'm based in Cali and can work on-site or remote: part-time or hourly during the semester, and full-time during school breaks. Drop me a line and I'll get back to you soon.",
-    rows: { email: 'Email', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', web: 'Websites', cv: 'CV' },
+    rows: { email: 'Email', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', web: 'Websites', cv: 'CV (1 page)' },
     web: 'For small businesses: see the gym demo',
-    cvLangs: { es: 'Spanish', en: 'English' },
+    cvRoles: { fullstack: 'Full stack', redes: 'Networking, telecom & IoT', datos: 'Data' },
     copy: 'Copy email',
     copied: 'Copied!',
   },

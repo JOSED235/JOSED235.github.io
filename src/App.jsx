@@ -103,7 +103,7 @@ export default function App() {
         <Certifications t={t} />
         <About t={t} />
         <Team t={t} />
-        <Contact t={t} />
+        <Contact t={t} lang={lang} />
       </main>
       <footer className="footer">
         <div className="container footer__inner">

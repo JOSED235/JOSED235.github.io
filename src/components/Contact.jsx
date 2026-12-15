@@ -4,7 +4,7 @@ import { Copy, Check, ArrowUpRight, Download } from './Icons.jsx'
 import Doodle from './Doodles.jsx'
 
 // Cierre de las notas del parche: lo que busco y cómo encontrarme, en filas como las de una nota.
-export default function Contact({ t }) {
+export default function Contact({ t, lang }) {
   const c = t.contact
   const [copied, setCopied] = useState(false)
 
@@ -78,9 +78,9 @@ export default function Contact({ t }) {
             <li className="closing__row">
               <span className="closing__label mono">{c.rows.cv}</span>
               <span className="closing__value">
-                {['es', 'en'].map((l) => (
-                  <a key={l} href={links.cv[l]} download>
-                    {c.cvLangs[l]} <Download width={15} height={15} />
+                {Object.keys(links.cvRoles).map((r) => (
+                  <a key={r} href={links.cvRoles[r][lang]} download>
+                    {c.cvRoles[r]} <Download width={15} height={15} />
                   </a>
                 ))}
               </span>
